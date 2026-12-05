@@ -134,11 +134,51 @@ main>section.hero{padding-block:clamp(2.5rem,6vw,5rem) clamp(3rem,7vw,6rem)}
 .quote p{margin:0 0 .5rem;font-style:italic;font-size:clamp(1.3rem,2.2vw,1.65rem);line-height:1.4;color:var(--ink)}
 .quote footer{font-family:var(--font-body);font-weight:500;font-size:.9rem;color:var(--muted)}
 .photo-slot{display:grid;place-items:center;border-radius:1.5rem;background:var(--chart-bg);font-family:var(--font-body);font-size:.95rem;color:var(--muted)}
-.story-title{margin:0 0 1rem}
-#stories-grid .quote{max-width:34rem;margin-bottom:1.1rem}
-#stories-grid .quote p{font-size:1.25rem}
 .facts dt{font-family:var(--font-body);font-weight:700;font-size:1.05rem;color:var(--ink)}
 .facts dd{margin:0 0 1.25rem;color:var(--muted)}
+
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.chart-desc{margin:1rem 0 0;font-size:.95rem;line-height:1.5;color:var(--ink)}
+.chart-footer{position:relative;margin-top:1rem;min-height:2rem}
+.chart-footer .table-details{margin-top:0}
+.chart-switch{position:absolute;top:-.15rem;right:0}
+.chart-switch .btn{padding:.25rem .85rem;font-size:.85rem;font-weight:600;line-height:1.4;color:var(--purple);background:#fff;border:1px solid var(--purple);border-radius:0}
+.chart-switch .btn:first-child{border-radius:1.5remS 0 0 1.5remS}
+.chart-switch .btn:last-child{border-radius:0 1.5remS 1.5remS 0}
+.chart-switch .btn.active{background:var(--purple);color:#fff}
+.pie-legend{display:flex;flex-wrap:wrap;gap:.35rem 1.1rem;margin:.9rem 0 0;padding:0;list-style:none;font-size:.9rem;color:var(--ink)}
+.pie-legend[hidden]{display:none}
+.pie-legend .sw{display:inline-block;width:.8rem;height:.8rem;margin-right:.4rem;border-radius:2px;vertical-align:-1px}
+.pie-pct{color:var(--muted)}
+.story{display:flex;flex-direction:column;gap:1rem;height:100%}
+.story-img{position:relative;margin:0;aspect-ratio:4/3;overflow:hidden;border-radius:1.5rem;background:linear-gradient(135deg,#5F35B5,#2F7BD0)}
+.story-art{position:absolute;inset:0 0 26% 0;display:grid;place-items:center;padding:.75rem}
+.story-art svg{width:100%;height:100%;max-height:100%}
+.story-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.story-img::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(22,8,56,.82),rgba(22,8,56,0) 65%)}
+.story-title{position:absolute;z-index:1;left:1rem;right:1rem;bottom:.9rem;margin:0;font-size:1.3rem;line-height:1.2;color:#fff}
+.story-quotes,.words-grid{display:grid;gap:.8rem}
+.words-grid{grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+#words{display:grid;gap:1rem}
+.story .quote,.words-grid .quote{position:relative;max-width:none;margin:0;padding:1.7rem 1.1rem 1rem;background:#F6F2FD;border-left:4px solid var(--purple);border-radius:1.5remS}
+.story .quote p,.words-grid .quote p{margin:0;font-size:1.05rem;line-height:1.45;color:var(--ink)}
+.words-grid .quote footer{margin-top:.5rem}
+.quote-mark{position:absolute;top:.15rem;left:.8rem;font:700 2.6rem/1 Georgia,serif;color:var(--purple);opacity:.4}
+.quote-feature{position:relative;isolation:isolate;margin:0;padding:clamp(1.75rem,5vw,3rem);overflow:hidden;border-radius:1.5rem;color:#fff;background:linear-gradient(135deg,#3E2078,#1859A8)}
+.quote-feature img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
+.quote-feature::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(30,12,80,.74)}
+.feature-quote{margin:0;max-width:36rem}
+.feature-quote .quote-mark{position:static;display:block;margin-bottom:.4rem;font-size:4rem;line-height:.7;color:#fff;opacity:.55}
+.feature-quote p{margin:0 0 1rem;font-size:clamp(1.45rem,3vw,2.1rem);line-height:1.3;color:#fff}
+.feature-quote footer{font-size:.9rem;color:#E9E4F7}
+.asked{max-width:38rem;padding-left:1.25rem}
+.photo-credits{margin:1.25rem 0 0;font-size:.8rem}
+@media (min-width:768px){
+.story{display:grid;grid-template-columns:5fr 7fr;gap:1.5rem;align-items:stretch}
+.story-img{aspect-ratio:auto;min-height:15rem;height:100%}
+.story-quotes{align-content:start}
+}
 .site-footer{padding-block:2.5rem;border-top:1px solid var(--rule);font-family:var(--font-body);font-weight:500;font-size:.95rem;color:var(--muted)}
 
 /* ---------- places to fill in, and the sample-data labels ---------- */
@@ -149,7 +189,7 @@ span.fill-in{display:inline-block;margin:0;padding:.05rem .5rem}
 .badge.sample-badge{--bs-badge-padding-x:.7rem;--bs-badge-padding-y:.2rem}
 </style>
 </head>
-<body data-bs-spy="scroll" data-bs-target="#siteNav" data-bs-root-margin="-25% 0px -65% 0px" data-bs-smooth-scroll="true" tabindex="0">
+<body id="top" data-bs-spy="scroll" data-bs-target="#siteNav" data-bs-root-margin="-25% 0px -65% 0px" data-bs-smooth-scroll="true" tabindex="0">
 
 <nav class="navbar navbar-expand-lg sticky-top site-nav" aria-label="Main">
   <div class="container">
@@ -165,6 +205,7 @@ span.fill-in{display:inline-block;margin:0;padding:.05rem .5rem}
         <li class="nav-item"><a class="nav-link" href="#compare">Compare</a></li>
         <li class="nav-item"><a class="nav-link" href="#findings">Findings</a></li>
         <li class="nav-item"><a class="nav-link" href="#stories">Stories</a></li>
+        <li class="nav-item"><a class="nav-link" href="#interview">Interview</a></li>
         <li class="nav-item"><a class="nav-link" href="#method">Method</a></li>
       </ul>
     </div>
@@ -285,19 +326,19 @@ span.fill-in{display:inline-block;margin:0;padding:.05rem .5rem}
       <div class="col-lg-8">
         <article class="finding">
           <p class="stat"><strong data-fill="fact:s1:total"></strong> people answered. <strong data-fill="fact:s1:abroad"></strong> were born outside the U.S., <strong data-fill="fact:s1:usborn"></strong> were born here, and <strong data-fill="fact:s1:unclear"></strong> could not be classified.</p>
-          <p class="fill-in">[What this means, in a sentence or two.]</p>
+          <p>About half of the people who answered were born outside the U.S., so most of what follows describes immigrant experiences. The <span data-fill="fact:s1:usborn"></span> U.S.-born respondents mostly skipped the journey questions, so they appear only in this count.</p>
         </article>
         <article class="finding">
           <p class="stat">Of the <span data-fill="fact:s1:abroad"></span> born-abroad respondents, <strong data-fill="fact:s1:since2010"></strong> arrived in 2010 or later, and <strong data-fill="fact:s1:teen"></strong> arrived between ages 16 and 18.</p>
-          <p class="fill-in">[What this means, in a sentence or two.]</p>
+          <p>Most of the born-abroad respondents arrived recently, so their move to the U.S. and to JMU is still fresh. Nearly half arrived as older teenagers, which is a different path from arriving as a young child and may shape what kind of support they needed.</p>
         </article>
         <article class="finding">
           <p class="stat"><strong data-fill="fact:s1:plane"></strong> of the <span data-fill="fact:s1:abroad"></span> born-abroad respondents traveled by plane for at least part of the journey.</p>
-          <p class="fill-in">[What this means, in a sentence or two.]</p>
+          <p>Flying was the most common way to make the trip. A few people used land or sea travel instead, and some did both, which is why the travel chart adds up to more than <span data-fill="fact:s1:abroad"></span>.</p>
         </article>
         <article class="finding">
           <p class="stat">Asked what helped at JMU and in Harrisonburg, respondents named <strong data-fill="topName:s1:help"></strong> most often (<strong data-fill="topCount:s1:help"></strong> of <span data-fill="base:s1:help"></span> who answered).</p>
-          <p class="fill-in">[What this means, in a sentence or two.]</p>
+          <p>Campus offices and centers came up most often, but the counts are small. Groups of people, such as clubs, teams, and community organizations, were named more often in total, which suggests that meeting other people mattered as much as formal services.</p>
         </article>
         <!-- REMOVABLE: this finding appears only when both surveys have agree/disagree statements. -->
         <article class="finding" data-requires="#compare">
@@ -337,6 +378,36 @@ span.fill-in{display:inline-block;margin:0;padding:.05rem .5rem}
 </section>
 <!-- ============ END REMOVABLE: STORIES ============ -->
 
+<!-- ============ REMOVABLE: FACULTY INTERVIEW. Delete this whole section if you are not including it. ============ -->
+<section id="interview" aria-labelledby="interview-title">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-4">
+        <div class="side">
+          <h2 id="interview-title">Faculty interview</h2>
+          <p>We interviewed one faculty member.</p>
+        </div>
+      </div>
+      <div class="col-lg-8">
+        <dl class="facts mb-0">
+          <dt>Name</dt>
+          <dd><span class="fill-in">[Name, if they agreed to be named]</span></dd>
+          <dt>Role</dt>
+          <dd><span class="fill-in">[Title and department]</span></dd>
+          <dt>From</dt>
+          <dd><span class="fill-in">[Where they are from]</span></dd>
+          <dt>Date</dt>
+          <dd><span class="fill-in">[When you spoke]</span></dd>
+          <dt>Memory</dt>
+          <dd><span class="fill-in">[A memory they shared]</span></dd>
+          <dt>Takeaway</dt>
+          <dd><span class="fill-in">[What stood out to you]</span></dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ============ METHOD (text) ============ -->
 <section id="method" aria-labelledby="method-title">
   <div class="container">
@@ -348,15 +419,16 @@ span.fill-in{display:inline-block;margin:0;padding:.05rem .5rem}
       </div>
       <div class="col-lg-8">
         <p>The survey was anonymous. Before analysis we removed IP addresses and locations, one blank response, and empty columns. Quotes appear exactly as people wrote them, including spelling.</p>
-        <p class="fill-in">[Add where the link was shared, such as QR codes around campus.]</p>
+        <p>We put up flyers around campus with QR codes that link to the survey, and we also shared the link online.</p>
         <p class="mt-3">Respondents chose to take part, so the results describe the people who answered. They do not describe all JMU students. The <span data-fill="fact:s1:usborn"></span> U.S.-born respondents mostly skipped the journey questions, so the charts show the <span data-fill="fact:s1:abroad"></span> born-abroad respondents. The groups are small, so the charts show counts and not percentages.</p>
-        <!-- REMOVABLE: delete this list if you are not including interviews. -->
-        <dl class="facts mt-4 mb-0">
-          <dt>Faculty interviews</dt>
-          <dd><span class="fill-in">[How many, and what you asked.]</span></dd>
-          <dt>In-person interviews</dt>
-          <dd><span class="fill-in">[How many, and what you asked.]</span></dd>
-        </dl>
+        <h3 class="h6 mt-4">What we asked</h3>
+        <ul class="asked">
+          <li>Where people were born, and the year and age they arrived in the U.S.</li>
+          <li>How they traveled, and any countries they stopped in on the way</li>
+          <li>Which JMU or Harrisonburg resources have helped</li>
+          <li>One meaningful moment from the journey, and one important object</li>
+          <li>What they want others at JMU to understand</li>
+        </ul>
       </div>
     </div>
   </div>
@@ -365,9 +437,13 @@ span.fill-in{display:inline-block;margin:0;padding:.05rem .5rem}
 </main>
 
 <footer class="site-footer">
-  <div class="container d-flex flex-wrap justify-content-between gap-2">
-    <span>Immigration Survey</span>
-    <span>English Honors Literature: Immigrant Narratives</span>
+  <div class="container">
+    <div class="text-center mb-4"><a class="btn btn-primary btn-round" href="#top">Back to top</a></div>
+    <div class="d-flex flex-wrap justify-content-between gap-2">
+      <span>Immigration Survey</span>
+      <span>English Honors Literature: Immigrant Narratives</span>
+    </div>
+    <p class="photo-credits" id="photo-credits"></p>
   </div>
 </footer>
 
@@ -387,6 +463,7 @@ const CONFIG={
 };
 
 /* A survey needs a name, title, intro, n, and a list of charts. Each chart is a list of [label, count].
+   Each chart can also have desc (a sentence or two shown under it) and multi:true (people could pick more than one answer, so no pie view).
    To add another survey, copy the s1 block, call it s2, and fill it in. Its section, nav link and overview number appear on their own.
    Agree/disagree statements are optional: add a "likert" list (see the comment below) and the stacked bars appear. */
 const SURVEYS={
@@ -453,7 +530,8 @@ const SURVEYS={
       "Not given",
       1
      ]
-    ]
+    ],
+    "desc": "Seven of the 12 born-abroad respondents came from Europe. Africa, Asia, Central America, and Oceania had one respondent each, and one person did not say."
    },
    {
     "id": "decade",
@@ -478,7 +556,8 @@ const SURVEYS={
       "2020s",
       4
      ]
-    ]
+    ],
+    "desc": "Eight of the 12 arrived in 2010 or later: four in the 2010s and four in the 2020s. Two arrived in the 1970s and two in the 2000s. No one arrived in the 1980s or 1990s."
    },
    {
     "id": "age",
@@ -503,7 +582,8 @@ const SURVEYS={
       "Not given",
       1
      ]
-    ]
+    ],
+    "desc": "Most came as children or teenagers. Of the 12, five were 13 to 18 when they arrived, four were 5 to 12, and two were under 5. One person did not give an age."
    },
    {
     "id": "travel",
@@ -520,7 +600,9 @@ const SURVEYS={
       "Car, train, boat, or on foot",
       4
      ]
-    ]
+    ],
+    "desc": "Ten of the 12 flew for at least part of the trip, and four used land or sea travel (car, train, boat, or on foot). The two groups add up to more than 12 because people could pick more than one way.",
+    "multi": true
    },
    {
     "id": "help",
@@ -548,7 +630,8 @@ const SURVEYS={
       "Community organizations",
       1
      ]
-    ]
+    ],
+    "desc": "9 of the 12 answered this open question. We grouped the written answers by hand: three named campus offices and centers, two named clubs and recreation, two named teammates and teams, one named a community organization, and one said \"all of them\"."
    }
   ]
  }
@@ -563,7 +646,14 @@ const STORIES=[
    "It was my first plane ride, which was very exciting; with the exception of of the length of the travel which was around 18 hours",
    "The excitement of finally getting to go to college",
    "saying goodbye to my family"
-  ]
+  ],
+  "img": {
+   "src": "https://pd.w.org/2026/05/3669f70db54ff742.71637084-1536x1157.jpg",
+   "alt": "A glass boat-shaped dish of ice cream topped with cereal pieces and chocolate syrup",
+   "by": "Vishnu Chandra",
+   "page": "https://wordpress.org/photos/photo/3669f70db5/"
+  },
+  "art": "sundae"
  },
  {
   "title": "An object that came along",
@@ -572,7 +662,14 @@ const STORIES=[
    "I had a stuffed animal that was a cat that I had with me constantly. I think I was too young to know why it was important but I assume it was a security item.",
    "picture of family",
    "My stuffed animal because it came with me"
-  ]
+  ],
+  "img": {
+   "src": "https://pd.w.org/2026/05/46a1b27dbe25a98.62344493-1536x864.jpeg",
+   "alt": "A large teddy bear holding a small penguin plush, surrounded by other stuffed animals",
+   "by": "Sohail Anwar",
+   "page": "https://wordpress.org/photos/photo/46a1b27dbe/"
+  },
+  "art": "plush"
  },
  {
   "title": "What helped at JMU",
@@ -580,18 +677,34 @@ const STORIES=[
    "My teammates and the community have made it very easy to talk to anyone and meet new people",
    "Valor has been a helpful resources as well as the Career Center with help for resumes.",
    "Center for multicultural services, beinvolved app"
-  ]
+  ],
+  "img": {
+   "src": "https://pd.w.org/2026/12/3046b0e60ff2aa1d9.68890787-2048x1536.jpg",
+   "alt": "A stone walkway lined with mossy brick walls and autumn trees",
+   "by": "Raul castro",
+   "page": "https://wordpress.org/photos/photo/3046b0e60f/"
+  },
+  "art": "people"
  }
 ];
 
 /* Answers to "What do you want others at JMU to understand?" for the Findings section. */
 const WORDS=[
+ "We all have things in common no matter where we're from.",
  "It has always been an upward struggle to learn the language and trying your best to do well for your families‘s sacrifice to immigrate to a country where English is not their first language. And for the family to forgo what had already been established financially and otherwise in their home country in order to adjust to the new environment.",
  "We are citizens just as much as people who were born here are",
- "We all have things in common no matter where we're from.",
  "Your not alone",
  "your live change so much and in ways you can not even imagine"
 ];
+
+/* Photo behind the large quote. Free stock photo (CC0); it does not show a respondent. Delete this line to use a plain color instead. */
+const HERO={
+ "src": "https://pd.w.org/2025/08/45268a0ba58df5f52.82702690-1536x2048.jpg",
+ "alt": "A view from an airplane window looking down at a vast expanse of clouds",
+ "by": "Alina Kakshapati",
+ "page": "https://wordpress.org/photos/photo/45268a0ba5/"
+};
+
 
 /* Optional agree/disagree statements, for a survey that has them. Counts follow the order of CONFIG.scale.
    "short" is the label used in the compare chart. If both surveys have a likert list, the Compare section appears.
@@ -692,13 +805,17 @@ function makePanel(host,title,sub,wide){
 function addTable(host,caption,head,rows){
   const card=host.closest(".card-body");
   if(!card)return;
+  const foot=document.createElement("div");
+  foot.className="chart-footer";
   const d=document.createElement("details");
   d.className="table-details";
   d.innerHTML='<summary>View as a table</summary><div class="table-responsive"><table class="table table-sm align-middle"><caption class="visually-hidden">'+esc(caption)+'</caption><thead><tr>'+
     head.map(function(h){return'<th scope="col">'+esc(h)+'</th>'}).join("")+'</tr></thead><tbody>'+
     rows.map(function(r){return'<tr><th scope="row" class="fw-normal">'+esc(r[0])+'</th>'+r.slice(1).map(function(c){return'<td class="text-end">'+esc(c)+'</td>'}).join("")+'</tr>'}).join("")+
     '</tbody></table></div>';
-  card.appendChild(d);
+  foot.appendChild(d);
+  card.appendChild(foot);
+  return foot;
 }
 
 /* ---------- agree / disagree bars (Bootstrap stacked progress) ---------- */
@@ -772,12 +889,23 @@ function buildSurvey(key){
     cv.setAttribute("aria-label",c.title+". "+c.sub+" The same numbers are in the table below.");
     wrapEl.appendChild(cv);
     slot.appendChild(wrapEl);
-    addTable(slot,c.title,["Answer","Respondents"],chartItems(c).map(function(r){return[r[0],r[1]+" of "+c.base]}));
+    const legend=document.createElement("ul");
+    legend.className="pie-legend";
+    legend.id=key+"-"+c.id+"-legend";
+    legend.hidden=true;
+    slot.appendChild(legend);
+    if(c.desc){
+      const p=document.createElement("p");
+      p.className="chart-desc";
+      p.textContent=c.desc;
+      slot.appendChild(p);
+    }
+    const foot=addTable(slot,c.title,["Answer","Respondents"],chartItems(c).map(function(r){return[r[0],r[1]+" of "+c.base]}));
+    if(foot&&!c.multi)foot.appendChild(makeSwitch(key,c));
   });
 }
 
 /* ---------- bar charts (Chart.js) ---------- */
-const charts=[];
 
 const valueLabels={
   id:"valueLabels",
@@ -798,12 +926,12 @@ const valueLabels={
 
 function makeBar(id,labels,datasets,opt){
   const el=document.getElementById(id);
-  if(!el||!window.Chart)return;
+  if(!el||!window.Chart)return null;
   const values=datasets.reduce(function(a,d){return a.concat(d.data)},[]);
   const top=Math.max.apply(null,values);
   const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const xMax=opt.percent?Math.min(100,Math.ceil((top+8)/10)*10):opt.base;
-  charts.push(new Chart(el,{
+  const chart=new Chart(el,{
     type:"bar",
     data:{labels:labels.map(function(l){return wrap(l,24)}),datasets:datasets},
     plugins:[valueLabels],
@@ -828,41 +956,141 @@ function makeBar(id,labels,datasets,opt){
         y:{grid:{display:false}}
       }
     }
-  }));
+  });
+  return chart;
+}
+
+const ROUND={topRight:6,bottomRight:6,topLeft:0,bottomLeft:0};
+
+function drawBar(key,c){
+  const id=key+"-"+c.id,el=document.getElementById(id);
+  if(!el)return;
+  const items=chartItems(c);
+  el.parentElement.style.height=(items.length*38+64)+"px";
+  refs[id]=makeBar(id,items.map(function(r){return r[0]}),[{
+    data:items.map(function(r){return r[1]}),
+    suffix:"",
+    backgroundColor:css(key==="s1"?"--series-1":"--series-2"),
+    borderRadius:ROUND,
+    maxBarThickness:22
+  }],{base:c.base,percent:false,legend:false});
+}
+
+/* ---------- bar / pie switch ---------- */
+const PIE_BLUES=["#0B3A75","#164F96","#2A72C4","#4A8FDB","#6BA5E5","#86B6EA"];   // dark to light, on the light-blue panels
+const MODE={};      // chart id -> "bar" or "pie"
+const refs={};      // chart id -> its Chart.js instance
+
+function pieColors(n){
+  return Array.from({length:n},function(_,i){return PIE_BLUES[n<2?0:Math.round(i*(PIE_BLUES.length-1)/(n-1))]});
+}
+
+const pieLabels={
+  id:"pieLabels",
+  afterDatasetsDraw:function(chart){
+    const ctx=chart.ctx,meta=chart.getDatasetMeta(0),data=chart.data.datasets[0].data;
+    ctx.save();
+    ctx.font="700 14px "+css("--font-body");
+    ctx.textAlign="center";
+    ctx.textBaseline="middle";
+    meta.data.forEach(function(arc,i){
+      if(arc.endAngle-arc.startAngle<.3)return;       // too thin to hold a number
+      const mid=(arc.startAngle+arc.endAngle)/2,r=(arc.innerRadius+arc.outerRadius)*.62;
+      ctx.fillStyle=chart.data.datasets[0].labelColors[i];
+      ctx.fillText(data[i],arc.x+Math.cos(mid)*r,arc.y+Math.sin(mid)*r);
+    });
+    ctx.restore();
+  }
+};
+
+function drawPie(key,c){
+  const id=key+"-"+c.id,el=document.getElementById(id);
+  if(!el||!window.Chart)return;
+  const items=chartItems(c),colors=pieColors(items.length);
+  el.parentElement.style.height="260px";
+  const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  refs[id]=new Chart(el,{
+    type:"pie",
+    data:{labels:items.map(function(r){return r[0]}),datasets:[{
+      data:items.map(function(r){return r[1]}),
+      backgroundColor:colors,
+      labelColors:colors.map(function(_,i){return(colors.length<2?0:Math.round(i*(PIE_BLUES.length-1)/(colors.length-1)))<3?"#FFFFFF":"#0B2A52"}),
+      borderColor:"#FFFFFF",borderWidth:2
+    }]},
+    plugins:[pieLabels],
+    options:{
+      responsive:true,maintainAspectRatio:false,
+      animation:reduced?false:{duration:400},
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:function(t){
+        return" "+t.label+": "+t.parsed+" of "+c.base+" ("+pct(t.parsed,c.base)+"%)";
+      }}}}
+    }
+  });
+  const legend=document.getElementById(id+"-legend");
+  legend.innerHTML="";
+  items.forEach(function(r,i){
+    const li=document.createElement("li");
+    li.innerHTML='<span class="sw" style="background:'+colors[i]+'"></span>'+esc(r[0])+' <strong>'+r[1]+'</strong> <span class="pie-pct">('+pct(r[1],c.base)+'%)</span>';
+    legend.appendChild(li);
+  });
+  legend.hidden=false;
+}
+
+function showChart(key,c){
+  const id=key+"-"+c.id;
+  if(refs[id]){refs[id].destroy();delete refs[id]}
+  const legend=document.getElementById(id+"-legend");
+  if(legend)legend.hidden=true;
+  if(MODE[id]==="pie")drawPie(key,c);
+  else drawBar(key,c);
+  const sw=document.getElementById(id+"-switch");      // charts with overlapping answers have no switch
+  if(sw)$$("button",sw).forEach(function(b){
+    const on=b.dataset.mode===(MODE[id]||"bar");
+    b.classList.toggle("active",on);
+    b.setAttribute("aria-pressed",on);
+  });
+}
+
+function makeSwitch(key,c){
+  const id=key+"-"+c.id;
+  const g=document.createElement("div");
+  g.className="chart-switch btn-group btn-group-sm";
+  g.id=id+"-switch";
+  g.setAttribute("role","group");
+  g.setAttribute("aria-label","Chart type for "+c.title);
+  [["bar","Bar"],["pie","Pie"]].forEach(function(m){
+    const b=document.createElement("button");
+    b.type="button";
+    b.className="btn";
+    b.dataset.mode=m[0];
+    b.textContent=m[1];
+    b.setAttribute("aria-pressed",m[0]==="bar");
+    if(m[0]==="bar")b.classList.add("active");
+    b.addEventListener("click",function(){MODE[id]=m[0];showChart(key,c)});
+    g.appendChild(b);
+  });
+  return g;
 }
 
 function drawCharts(){
-  while(charts.length)charts.pop().destroy();
+  Object.keys(refs).forEach(function(k){refs[k].destroy();delete refs[k]});
   if(!window.Chart)return;
   Chart.defaults.color=css("--muted");
   Chart.defaults.font.family=css("--font-body");
   Chart.defaults.font.size=13;
   Chart.defaults.borderColor=css("--chart-line");
   const surface=css("--chart-bg");
-  const round={topRight:6,bottomRight:6,topLeft:0,bottomLeft:0};
+  const round=ROUND;
   ["s1","s2"].forEach(function(key){
     const d=SURVEYS[key];
     if(!d)return;
-    const color=css(key==="s1"?"--series-1":"--series-2");
-    (d.charts||[]).forEach(function(c){
-      const el=document.getElementById(key+"-"+c.id);
-      if(!el)return;
-      const items=chartItems(c);
-      el.parentElement.style.height=(items.length*38+64)+"px";
-      makeBar(key+"-"+c.id,items.map(function(r){return r[0]}),[{
-        data:items.map(function(r){return r[1]}),
-        suffix:"",
-        backgroundColor:color,
-        borderRadius:round,
-        maxBarThickness:22
-      }],{base:c.base,percent:false,legend:false});
-    });
+    (d.charts||[]).forEach(function(c){showChart(key,c)});
   });
   const rows=compareRows();
   const cmp=document.getElementById("compare-chart");
   if(cmp&&rows.length){
     cmp.parentElement.style.height=(rows.length*74+90)+"px";
-    makeBar("compare-chart",rows.map(function(r){return r.label}),[
+    refs["compare-chart"]=makeBar("compare-chart",rows.map(function(r){return r.label}),[
       {label:"Survey 1",suffix:"%",data:rows.map(function(r){return r.a}),backgroundColor:css("--series-1"),borderColor:surface,borderWidth:1,borderRadius:round,maxBarThickness:20,barPercentage:.9,categoryPercentage:.8},
       {label:"Survey 2",suffix:"%",data:rows.map(function(r){return r.b}),backgroundColor:css("--series-2"),borderColor:surface,borderWidth:1,borderRadius:round,maxBarThickness:20,barPercentage:.9,categoryPercentage:.8}
     ],{percent:true,legend:true});
@@ -870,11 +1098,26 @@ function drawCharts(){
 }
 
 /* ---------- quotes: stories and "in their words" ---------- */
+function photo(img){
+  const im=document.createElement("img");
+  im.src=img.src;
+  im.alt=img.alt;
+  im.loading="lazy";
+  im.decoding="async";
+  im.addEventListener("error",function(){im.remove()});   // if a photo cannot load, the colored panel behind it stays
+  return im;
+}
+
 function quoteBlock(text,who){
   const b=document.createElement("blockquote");
   b.className="quote";
+  const m=document.createElement("span");
+  m.className="quote-mark";
+  m.setAttribute("aria-hidden","true");
+  m.textContent="“";
   const p=document.createElement("p");
-  p.textContent="“"+text+"”";
+  p.textContent=text;
+  b.appendChild(m);
   b.appendChild(p);
   if(who){
     const f=document.createElement("footer");
@@ -884,25 +1127,84 @@ function quoteBlock(text,who){
   return b;
 }
 
+/* Small drawings that sit behind each story photo, so the card looks finished even if a photo cannot load. */
+const ART={
+  sundae:'<svg viewBox="0 0 200 150" aria-hidden="true" focusable="false"><path d="M62 62h76c0 26-14 38-30 40v16h14v6H78v-6h14v-16C76 100 62 88 62 62z" fill="#fff" fill-opacity=".3" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/><circle cx="80" cy="56" r="17" fill="#F4A6C0"/><circle cx="120" cy="56" r="17" fill="#FFF1D0"/><circle cx="100" cy="42" r="19" fill="#7A4A2E"/><path d="M84 40q6 10 10 2 4 12 10 0 4 8 8-2" fill="none" stroke="#3E2316" stroke-width="3" stroke-linecap="round"/><circle cx="100" cy="27" r="9" fill="#fff"/><circle cx="100" cy="17" r="6" fill="#D7263D"/><path d="M100 12q4-8 10-9" fill="none" stroke="#9BD39E" stroke-width="2" stroke-linecap="round"/><rect x="127" y="22" width="7" height="32" rx="2" fill="#E8C88A" transform="rotate(22 130 40)"/></svg>',
+  plush:'<svg viewBox="0 0 200 150" aria-hidden="true" focusable="false"><ellipse cx="100" cy="100" rx="34" ry="28" fill="#FFE9D6"/><ellipse cx="82" cy="123" rx="10" ry="6" fill="#FFE9D6"/><ellipse cx="118" cy="123" rx="10" ry="6" fill="#FFE9D6"/><ellipse cx="100" cy="104" rx="16" ry="13" fill="none" stroke="#E8CDB4" stroke-width="2" stroke-dasharray="4 3"/><path d="M68 52l6-30 20 20zM132 52l-6-30-20 20z" fill="#FFE9D6"/><path d="M74 44l2-13 11 10zM126 44l-2-13-11 10z" fill="#F4A6C0"/><circle cx="100" cy="58" r="32" fill="#FFE9D6"/><circle cx="87" cy="66" r="6" fill="#F4A6C0" fill-opacity=".6"/><circle cx="113" cy="66" r="6" fill="#F4A6C0" fill-opacity=".6"/><circle cx="89" cy="56" r="3.2" fill="#3B2A5A"/><circle cx="111" cy="56" r="3.2" fill="#3B2A5A"/><path d="M96 64h8l-4 5z" fill="#E56B8F"/><path d="M100 69q-5 7-10 3M100 69q5 7 10 3M76 62l-12-3M76 67l-12 3M124 62l12-3M124 67l12 3" fill="none" stroke="#3B2A5A" stroke-width="1.6" stroke-linecap="round"/></svg>',
+  people:'<svg viewBox="0 0 200 150" aria-hidden="true" focusable="false"><circle cx="100" cy="82" r="62" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2"/><g><circle cx="32" cy="76" r="10" fill="#CDBBF2"/><path d="M14 112c0-20 36-20 36 0z" fill="#CDBBF2"/><circle cx="66" cy="66" r="11" fill="#fff"/><path d="M47 106c0-22 38-22 38 0z" fill="#fff"/><circle cx="100" cy="58" r="13" fill="#86B6EA"/><path d="M79 102c0-24 42-24 42 0z" fill="#86B6EA"/><circle cx="134" cy="66" r="11" fill="#fff"/><path d="M115 106c0-22 38-22 38 0z" fill="#fff"/><circle cx="168" cy="76" r="10" fill="#CDBBF2"/><path d="M150 112c0-20 36-20 36 0z" fill="#CDBBF2"/></g></svg>'
+};
+
 function buildStories(){
   const host=$("#stories-grid");
   if(!host)return;
   STORIES.forEach(function(col){
     const c=document.createElement("div");
     c.className="col";
+    const art=document.createElement("article");
+    art.className="story";
+    const fig=document.createElement("figure");
+    fig.className="story-img";
+    if(col.art&&ART[col.art]){
+      const a=document.createElement("div");
+      a.className="story-art";
+      a.innerHTML=ART[col.art];
+      fig.appendChild(a);
+    }
+    if(col.img){
+      fig.appendChild(photo(col.img));
+    }
     const h=document.createElement("h3");
     h.className="story-title";
     h.textContent=col.title;
-    c.appendChild(h);
-    col.quotes.forEach(function(t){c.appendChild(quoteBlock(t,""))});
+    fig.appendChild(h);
+    art.appendChild(fig);
+    const list=document.createElement("div");
+    list.className="story-quotes";
+    col.quotes.forEach(function(t){list.appendChild(quoteBlock(t,""))});
+    art.appendChild(list);
+    c.appendChild(art);
     host.appendChild(c);
   });
 }
 
+/* the first answer is shown large over a photo, the rest as cards */
 function buildWords(){
   const host=$("#words");
+  if(!host||!WORDS.length)return;
+  const feat=document.createElement("figure");
+  feat.className="quote-feature";
+  if(typeof HERO!=="undefined"&&HERO)feat.appendChild(photo(HERO));
+  const q=quoteBlock(WORDS[0],"Anonymous respondent");
+  q.className="feature-quote";
+  feat.appendChild(q);
+  host.appendChild(feat);
+  if(WORDS.length>1){
+    const grid=document.createElement("div");
+    grid.className="words-grid";
+    WORDS.slice(1).forEach(function(t){grid.appendChild(quoteBlock(t,"Anonymous respondent"))});
+    host.appendChild(grid);
+  }
+}
+
+/* photo credits in the footer, built from the photos actually used */
+function buildCredits(){
+  const host=$("#photo-credits");
   if(!host)return;
-  WORDS.forEach(function(t){host.appendChild(quoteBlock(t,"Anonymous respondent"))});
+  const seen={},list=[];
+  STORIES.map(function(s){return s.img}).concat(typeof HERO!=="undefined"?[HERO]:[]).forEach(function(i){
+    if(i&&!seen[i.page]){seen[i.page]=1;list.push(i)}
+  });
+  if(!list.length){host.remove();return}
+  host.appendChild(document.createTextNode("Free stock photos from the WordPress Photo Directory (CC0), not of respondents: "));
+  list.forEach(function(i,k){
+    const a=document.createElement("a");
+    a.href=i.page;
+    a.target="_blank";
+    a.rel="noopener";
+    a.textContent=i.by;
+    host.appendChild(a);
+    host.appendChild(document.createTextNode(k<list.length-1?", ":"."));
+  });
 }
 
 /* ---------- top dot grid: one dot for each person who answered ---------- */
@@ -962,6 +1264,7 @@ function init(){
   }
   buildStories();
   buildWords();
+  buildCredits();
   fillText();
   buildHero();
   drawCharts();
