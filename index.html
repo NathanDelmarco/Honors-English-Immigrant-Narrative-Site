@@ -330,6 +330,9 @@ h3,h4{margin:0 0 .5rem;font-weight:700;font-size:1.15rem;line-height:1.25;letter
 #s1-charts .map-sub{margin:.2rem 0 1.25rem;font-family:var(--font-body);font-size:.92rem;line-height:1.4;color:var(--muted)}
 .isss-fig figcaption,.isss-fig .map-actions,.isss-text{text-align:center}
 .isss-text summary{width:fit-content;margin-inline:auto}
+.sm-actions{justify-content:center}
+.pie-note{margin:.6rem 0 0;font-size:.9rem;color:var(--muted)}
+.sm-note{text-align:center}
 @media (max-width:640px){.band-inner{justify-content:flex-start}.band-inner>div,.band-split .band-inner>div{text-align:left}}
 .isss-fig .map-img{max-width:56rem;margin-inline:auto;border-radius:.5rem}
 .isss-fig figcaption{max-width:56rem;margin-inline:auto}
@@ -696,7 +699,7 @@ h3,h4{margin:0 0 .5rem;font-weight:700;font-size:1.15rem;line-height:1.25;letter
       <a class="map-open sm-link" href="https://storymaps.arcgis.com/stories/e03e463f2b3542b8afb59f608550e544" target="_blank" rel="noopener">Open the story map<span class="visually-hidden"> (opens in a new tab)</span></a>
       <button type="button" class="sm-toggle" id="sm-toggle" aria-expanded="false" aria-controls="sm-wrap">Show it on this page</button>
     </p>
-    <div class="sm-wrap" id="sm-wrap" hidden>
+    <div class="sm-wrap" id="sm-wrap" role="region" aria-label="Story map shown on this page" tabindex="-1" hidden>
       <iframe class="sm-frame" id="sm-frame" title="ENG 221 Story Map, an interactive story made with ArcGIS StoryMaps" data-src="https://storymaps.arcgis.com/stories/e03e463f2b3542b8afb59f608550e544" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-forms" allowfullscreen></iframe>
       <p class="sm-note">If the story map does not appear here, use the link above to open it in a new tab.</p>
     </div>
@@ -708,7 +711,7 @@ h3,h4{margin:0 0 .5rem;font-weight:700;font-size:1.15rem;line-height:1.25;letter
   if(!btn||!wrap||!fr)return;
   btn.addEventListener("click",function(){
     var show=wrap.hidden;
-    if(show){fr.src=fr.getAttribute("data-src");wrap.hidden=false;btn.textContent="Hide the story map"}
+    if(show){fr.src=fr.getAttribute("data-src");wrap.hidden=false;btn.textContent="Hide the story map";wrap.focus()}
     else{wrap.hidden=true;fr.removeAttribute("src");btn.textContent="Show it on this page"}
     btn.setAttribute("aria-expanded",show?"true":"false");
   });
@@ -777,7 +780,7 @@ h3,h4{margin:0 0 .5rem;font-weight:700;font-size:1.15rem;line-height:1.25;letter
 
 <footer class="site-footer">
   <div class="container">
-    <div style="text-align:center;margin-bottom:1.5rem"><a class="to-top" href="#top">Back to top</a></div>
+    <div style="text-align:center;margin-bottom:1.5rem"><a class="to-top" href="#top">Back to the top of the page</a></div>
     <div class="footer-row">
       <span>Immigrant Narratives at JMU</span>
       <span>English Honors Literature: Immigrant Narratives</span>
@@ -945,7 +948,8 @@ const SURVEYS={
      ]
     ],
     "desc": "Ten of the 12 respondents traveled by plane for at least part of their journey. Four also reported traveling by land or sea (by car, train, boat, or on foot). The two groups add up to more than 12 because people could pick more than one way.",
-    "multi": true
+    "multi": true,
+    "pieOk": true
    },
    {
     "id": "help",
@@ -1481,8 +1485,8 @@ function buildSurvey(key){
     cv.setAttribute("aria-label",chartLabel(key,c));
     wrapEl.appendChild(cv);
     slot.appendChild(wrapEl);
-    const legend=document.createElement("ul");
-    legend.className="pie-legend";
+    const legend=document.createElement("div");
+    legend.className="pie-legend-slot";
     legend.id=key+"-"+c.id+"-legend";
     legend.hidden=true;
     slot.appendChild(legend);
@@ -1493,7 +1497,7 @@ function buildSurvey(key){
       slot.appendChild(p);
     }
     const foot=addTable(slot,c.title,["Answer",c.unit?c.unit.charAt(0).toUpperCase()+c.unit.slice(1):"Respondents"],chartItems(c).map(function(r){return[r[0],c.unit?String(r[1]):r[1]+" of "+c.base]}));
-    if(foot&&!c.multi)foot.appendChild(makeSwitch(key,c));
+    if(foot&&(!c.multi||c.pieOk))foot.appendChild(makeSwitch(key,c));
   });
 }
 
@@ -1615,17 +1619,26 @@ function drawPie(key,c){
       responsive:true,maintainAspectRatio:false,
       animation:reduced?false:{duration:400},
       plugins:{legend:{display:false},tooltip:{callbacks:{label:function(t){
-        return" "+t.label+": "+t.parsed+" of "+c.base+" ("+pct(t.parsed,c.base)+"%)";
+        return c.pieOk?" "+t.label+": "+t.parsed+" of "+c.base+" respondents":" "+t.label+": "+t.parsed+" of "+c.base+" ("+pct(t.parsed,c.base)+"%)";
       }}}}
     }
   });
   const legend=document.getElementById(id+"-legend");
   legend.innerHTML="";
+  const ul=document.createElement("ul");
+  ul.className="pie-legend";
+  legend.appendChild(ul);
   items.forEach(function(r,i){
     const li=document.createElement("li");
-    li.innerHTML='<span class="sw" style="background:'+colors[i]+'"></span>'+esc(r[0])+' <strong>'+r[1]+'</strong> <span class="pie-pct">('+pct(r[1],c.base)+'%)</span>';
-    legend.appendChild(li);
+    li.innerHTML='<span class="sw" style="background:'+colors[i]+'"></span>'+esc(r[0])+' <strong>'+r[1]+'</strong>'+(c.pieOk?'':' <span class="pie-pct">('+pct(r[1],c.base)+'%)</span>');
+    ul.appendChild(li);
   });
+  if(c.pieOk){
+    const n=document.createElement("p");
+    n.className="pie-note";
+    n.textContent="Each slice counts the people who chose that way. Some chose both, so the slices add up to more than "+c.base+".";
+    legend.appendChild(n);
+  }
   legend.hidden=false;
 }
 
@@ -1635,7 +1648,7 @@ function showChart(key,c){
   if(cvs)cvs.setAttribute("aria-label",chartLabel(key,c));
   if(refs[id]){refs[id].destroy();delete refs[id]}
   const legend=document.getElementById(id+"-legend");
-  if(legend)legend.hidden=true;
+  if(legend){legend.hidden=true;legend.innerHTML=""}
   if(MODE[id]==="pie")drawPie(key,c);
   else drawBar(key,c);
   const sw=document.getElementById(id+"-switch");      // charts with overlapping answers have no switch
@@ -1700,7 +1713,7 @@ function drawCharts(){
 function photo(img){
   const im=document.createElement("img");
   im.src=img.src;
-  im.alt="";                       // stock photos only decorate the page; the story title carries the meaning
+  im.alt="";im.setAttribute("role","presentation");                       // stock photos only decorate the page; the story title carries the meaning
   im.loading="lazy";
   im.decoding="async";
   im.addEventListener("error",function(){im.remove()});   // if a photo cannot load, the colored panel behind it stays
@@ -1803,7 +1816,7 @@ function buildCredits(){
     a.textContent=i.by;
     const nt=document.createElement("span");
     nt.className="visually-hidden";
-    nt.textContent=" (opens in a new tab)";
+    nt.textContent=", photo on the WordPress Photo Directory (opens in a new tab)";
     a.appendChild(nt);
     host.appendChild(a);
     host.appendChild(document.createTextNode(k<list.length-1?", ":"."));
