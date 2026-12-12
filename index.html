@@ -1445,7 +1445,7 @@ function buildLikert(host,rows,key){
       seg.setAttribute("aria-valuemin","0");
       seg.setAttribute("aria-valuemax","100");
       seg.setAttribute("aria-valuetext",CONFIG.scale[k]+": "+c+" of "+total);
-      seg.title=CONFIG.scale[k]+": "+c+" of "+total+" ("+Math.round(share)+"%)";
+      seg.title=CONFIG.scale[k]+": "+c+" of "+total;
       const fillEl=document.createElement("div");
       fillEl.className="progress-bar seg seg-"+(k+1);
       fillEl.textContent=c;
