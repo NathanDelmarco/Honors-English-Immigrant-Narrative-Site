@@ -297,6 +297,40 @@ h3,h4{margin:0 0 .5rem;font-weight:700;font-size:1.15rem;line-height:1.25;letter
 
 :root{--series-3:#2F5F85;--l1:#4B5563;--l2:#A9B0BC;--l3:#E3E7EC;--l4:#7CC3CF;--l5:#007A8E}
 .strip dd.teal{color:#007A8E}
+.strip dd.small{color:var(--purple)}
+/* ---- centered layout ---- */
+.band-inner{justify-content:center}
+.band-inner>div{text-align:left}
+.band-split .band-inner>div{text-align:center}
+.band-split p{margin-inline:auto}
+.block-title,.ctx-body h2,.method h2,.method h3,#story-map h2,#side-title+*{text-align:center}
+.block-lede{margin-inline:auto;text-align:center}
+.finding{text-align:center}
+.finding .stat,.finding>p:not(.stat){margin-inline:auto}
+.method p{margin-inline:auto;text-align:center}
+.asked{width:fit-content;margin-inline:auto;text-align:left}
+#story-map .container>*{margin-inline:auto;text-align:center}
+#story-map .container p{max-width:40rem}
+.interview-name{text-align:center}
+.side-body>p{max-width:40rem;margin-inline:auto;text-align:center}
+.intro-grid .block-lede{margin-inline:0;text-align:left}
+.feature-quote{margin-inline:auto;text-align:center}
+#non-immigrant .band-inner>div{margin-inline:auto;text-align:center}
+#non-immigrant .band h2,#non-immigrant .band p{max-width:none;margin-inline:auto}
+#side-by-side h3{text-align:center}
+@media (min-width:640px){#non-immigrant .words-grid{grid-template-columns:repeat(2,1fr);max-width:52rem;margin-inline:auto}}
+.facts{width:fit-content;max-width:100%;margin-inline:auto}
+.interview>p{max-width:46rem;margin-inline:auto;text-align:center}
+.compare{margin-inline:auto}
+.thread,.words-grid+p,#side-by-side .container>p{margin-inline:auto;text-align:center}
+@media (min-width:761px){#stories-grid .story{margin-inline:auto}.map-panel{margin-inline:auto}}
+#s1-charts .map-panel{max-width:none;margin:0}
+#s1-charts .map-panel{padding:clamp(1.1rem,2.5vw,1.75rem)}
+#s1-charts .map-title{margin:0;font-size:inherit}
+#s1-charts .map-sub{margin:.2rem 0 1.25rem;font-family:var(--font-body);font-size:.92rem;line-height:1.4;color:var(--muted)}
+.isss-fig figcaption,.isss-fig .map-actions,.isss-text{text-align:center}
+.isss-text summary{width:fit-content;margin-inline:auto}
+@media (max-width:640px){.band-inner{justify-content:flex-start}.band-inner>div,.band-split .band-inner>div{text-align:left}}
 .isss-fig .map-img{max-width:56rem;margin-inline:auto;border-radius:.5rem}
 .isss-fig figcaption{max-width:56rem;margin-inline:auto}
 .isss-fig .map-actions{max-width:56rem;margin-inline:auto}
@@ -1981,5 +2015,6 @@ init();
 })();
 
 </script>
+<script>(function(){var g=document.getElementById("s1-charts"),m=document.querySelector(".map-panel");if(g&&m&&g.children.length)g.appendChild(m)})();</script>
 </body>
 </html>
